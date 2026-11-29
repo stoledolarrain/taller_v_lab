@@ -10,6 +10,8 @@ interface QrJoinScreenProps {
   onCancel: () => void;
 }
 
+const inFlightQrJoins = new Map<string, Promise<{ message: string; groupId: number }>>();
+
 export const QrJoinScreen: React.FC<QrJoinScreenProps> = ({
   qrToken,
   onJoined,
@@ -17,33 +19,44 @@ export const QrJoinScreen: React.FC<QrJoinScreenProps> = ({
 }) => {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const attemptedRef = useRef<string | null>(null);
+  const onJoinedRef = useRef(onJoined);
 
   useEffect(() => {
-    if (attemptedRef.current === qrToken) return;
-    attemptedRef.current = qrToken;
+    onJoinedRef.current = onJoined;
+  }, [onJoined]);
 
+  useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        const res = await groupsService.joinGroupByQr(qrToken);
+    let promise = inFlightQrJoins.get(qrToken);
+    if (!promise) {
+      promise = groupsService
+        .joinGroupByQr(qrToken)
+        .then((res) => ({ message: res.message, groupId: res.group.id }))
+        .finally(() => {
+          inFlightQrJoins.delete(qrToken);
+        });
+      inFlightQrJoins.set(qrToken, promise);
+    }
+
+    promise
+      .then((res) => {
         if (cancelled) return;
         setMessage(res.message);
-        onJoined(res.group.id);
-      } catch (err) {
+        onJoinedRef.current(res.groupId);
+      })
+      .catch((err) => {
         if (cancelled) return;
         if (err instanceof ApiError) {
           setError(err.message);
         } else {
           setError('No se pudo unir al grupo mediante el código QR.');
         }
-      }
-    })();
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [qrToken, onJoined]);
+  }, [qrToken]);
 
   return (
     <div className="dashboard-container" data-testid="qr-join-screen">

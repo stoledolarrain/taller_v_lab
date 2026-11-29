@@ -111,12 +111,12 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
     groupId,
     enabled: group?.status === 'INICIADO' || group?.status === 'FINALIZADO',
     onRoundClosed: () => {
-      fetchGroup();
+      fetchGroup(true);
       fetchSummary(groupId);
       fetchMyContributions();
     },
     onPaymentUpdated: () => {
-      fetchGroup();
+      fetchGroup(true);
       fetchSummary(groupId);
       fetchMyContributions();
     },
@@ -164,7 +164,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
 
   // Suscripción WebSocket en tiempo real para actualizar estado del grupo sin recargar
   useGroupWebSocket(groupId, (msg) => {
-    fetchGroup();
+    fetchGroup(true);
     if (
       msg.event === 'group_started' ||
       msg.event === 'contribution_reported' ||
@@ -172,7 +172,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
       msg.event === 'round_closed' ||
       isRunning
     ) {
-      fetchCurrentRound();
+      fetchCurrentRound(true);
       fetchHistory();
       fetchSummary(groupId);
       fetchMyContributions();

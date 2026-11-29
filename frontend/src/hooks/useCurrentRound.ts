@@ -30,7 +30,7 @@ interface UseCurrentRoundReturn {
   roundContributions: Record<number, Contribution[]>;
   loadingRoundId: number | null;
   loadRoundContributions: (roundId: number) => Promise<void>;
-  fetchCurrentRound: () => Promise<void>;
+  fetchCurrentRound: (silent?: boolean) => Promise<void>;
   fetchHistory: () => Promise<void>;
   closeCurrentRound: () => Promise<CloseRoundResponse | void>;
   reportPayment: (
@@ -86,22 +86,25 @@ export function useCurrentRound({
   }, []);
   const clearSuccess = useCallback(() => setSuccessMessage(null), []);
 
-  const fetchCurrentRound = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await roundsService.getCurrentRound(groupId);
-      if (data && data.id && data.beneficiary) {
-        setRound(data);
-      } else {
+  const fetchCurrentRound = useCallback(
+    async (silent = false) => {
+      if (!silent) setIsLoading(true);
+      setError(null);
+      try {
+        const data = await roundsService.getCurrentRound(groupId);
+        if (data && data.id && data.beneficiary) {
+          setRound(data);
+        } else {
+          setRound(null);
+        }
+      } catch {
         setRound(null);
+      } finally {
+        if (!silent) setIsLoading(false);
       }
-    } catch {
-      setRound(null);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [groupId]);
+    },
+    [groupId]
+  );
 
   const fetchHistory = useCallback(async () => {
     setIsLoadingHistory(true);
@@ -131,7 +134,7 @@ export function useCurrentRound({
           paymentMethod
         );
         setSuccessMessage(response.message || 'Pago reportado correctamente.');
-        await fetchCurrentRound();
+        await fetchCurrentRound(true);
         onPaymentUpdated?.();
       } catch (err) {
         if (err instanceof ApiError) {
@@ -155,7 +158,7 @@ export function useCurrentRound({
       try {
         const response = await contributionsService.validatePayment(contributionId);
         setSuccessMessage(response.message || 'Cuota validada como PAGADA.');
-        await fetchCurrentRound();
+        await fetchCurrentRound(true);
         onPaymentUpdated?.();
       } catch (err) {
         if (err instanceof ApiError) {
@@ -188,7 +191,7 @@ export function useCurrentRound({
       if (response.is_finished || !response.next_round) {
         setRound(null);
       } else {
-        await fetchCurrentRound();
+        await fetchCurrentRound(true);
       }
       await fetchHistory();
       onRoundClosed?.(response);

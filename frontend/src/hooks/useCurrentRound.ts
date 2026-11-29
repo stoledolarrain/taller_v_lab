@@ -4,7 +4,7 @@ import { contributionsService } from '../services/contributionsService';
 import { ApiError } from '../services/apiClient';
 import type { Round, RoundDetail, CloseRoundResponse } from '../types/rounds';
 import { puedeCerrarRonda } from '../types/rounds';
-import type { Contribution } from '../types/contributions';
+import type { Contribution, PaymentMethod } from '../types/contributions';
 
 interface UseCurrentRoundOptions {
   groupId: number;
@@ -33,7 +33,11 @@ interface UseCurrentRoundReturn {
   fetchCurrentRound: () => Promise<void>;
   fetchHistory: () => Promise<void>;
   closeCurrentRound: () => Promise<CloseRoundResponse | void>;
-  reportPayment: (contributionId: number, notes?: string) => Promise<void>;
+  reportPayment: (
+    contributionId: number,
+    notes?: string,
+    paymentMethod?: PaymentMethod
+  ) => Promise<void>;
   validatePayment: (contributionId: number) => Promise<void>;
   clearError: () => void;
   clearSuccess: () => void;
@@ -112,12 +116,20 @@ export function useCurrentRound({
   }, [groupId]);
 
   const reportPayment = useCallback(
-    async (contributionId: number, notes: string = '') => {
+    async (
+      contributionId: number,
+      notes: string = '',
+      paymentMethod: PaymentMethod = 'EFECTIVO'
+    ) => {
       setActionContributionId(contributionId);
       setError(null);
       setSuccessMessage(null);
       try {
-        const response = await contributionsService.reportPayment(contributionId, notes);
+        const response = await contributionsService.reportPayment(
+          contributionId,
+          notes,
+          paymentMethod
+        );
         setSuccessMessage(response.message || 'Pago reportado correctamente.');
         await fetchCurrentRound();
         onPaymentUpdated?.();

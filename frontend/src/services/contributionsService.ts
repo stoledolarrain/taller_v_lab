@@ -1,6 +1,8 @@
 import { apiRequest } from './apiClient';
 import type {
   Contribution,
+  PaymentMethod,
+  QrPaymentDetails,
   PayContributionResponse,
   ValidateContributionResponse,
 } from '../types/contributions';
@@ -17,12 +19,37 @@ export const contributionsService = {
    */
   async reportPayment(
     contributionId: number,
-    notes: string = ''
+    notes: string = '',
+    paymentMethod: PaymentMethod = 'EFECTIVO'
   ): Promise<PayContributionResponse> {
     return apiRequest<PayContributionResponse>(`/contributions/${contributionId}/pay/`, {
       method: 'POST',
-      body: JSON.stringify({ notes }),
+      body: JSON.stringify({ payment_method: paymentMethod, notes }),
     });
+  },
+
+  /** POST /contributions/:id/qr/generate/ — Generar referencia QR para pago en vivo */
+  async generateQrPayment(contributionId: number): Promise<QrPaymentDetails> {
+    return apiRequest<QrPaymentDetails>(`/contributions/${contributionId}/qr/generate/`, {
+      method: 'POST',
+    });
+  },
+
+  /** GET /payments/qr/:qrReference/ — Consultar detalle público de pago QR (AllowAny) */
+  async getQrPaymentDetails(qrReference: string): Promise<QrPaymentDetails> {
+    return apiRequest<QrPaymentDetails>(
+      `/payments/qr/${encodeURIComponent(qrReference)}/`
+    );
+  },
+
+  /** POST /payments/qr/:qrReference/confirm/ — Confirmar pago QR desde celular (AllowAny) */
+  async confirmQrPayment(
+    qrReference: string
+  ): Promise<QrPaymentDetails & { message: string }> {
+    return apiRequest<QrPaymentDetails & { message: string }>(
+      `/payments/qr/${encodeURIComponent(qrReference)}/confirm/`,
+      { method: 'POST' }
+    );
   },
 
   /**

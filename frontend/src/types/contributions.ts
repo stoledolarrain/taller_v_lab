@@ -1,6 +1,7 @@
 import type { User } from './auth';
 
 export type ContributionStatus = 'PENDIENTE' | 'PAGADA';
+export type PaymentMethod = 'EFECTIVO' | 'QR';
 
 export interface Contribution {
   id: number;
@@ -13,12 +14,28 @@ export interface Contribution {
   payment_date: string | null;
   validation_date: string | null;
   validated_by: User | null;
+  payment_method?: PaymentMethod | null;
+  qr_reference?: string | null;
   notes: string;
   created_at: string;
   updated_at: string;
 }
 
+export interface QrPaymentDetails {
+  qr_reference: string;
+  contribution_id?: number;
+  group_id?: number;
+  group_name: string;
+  round_number: number;
+  payer_name: string;
+  amount: string;
+  currency: string;
+  payment_method?: PaymentMethod;
+  status: ContributionStatus;
+}
+
 export interface ReportPaymentInput {
+  payment_method?: PaymentMethod;
   notes?: string;
 }
 

@@ -6,19 +6,26 @@ import { PublicGroupsList } from '../grupos/PublicGroupsList';
 import { GroupDetail } from '../grupos/GroupDetail';
 import { GroupForm } from '../grupos/GroupForm';
 import { JoinGroupForm } from '../grupos/JoinGroupForm';
+import { QrJoinScreen } from '../grupos/QrJoinScreen';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
 
 type DashboardView =
   | { screen: 'list' }
   | { screen: 'public' }
   | { screen: 'detail'; groupId: number }
+  | { screen: 'qr-join'; qrToken: string }
   | { screen: 'create' }
   | { screen: 'join' };
 
 const GROUP_HASH_PATTERN = /^#\/grupos\/(\d+)\/?$/;
+const QR_JOIN_HASH_PATTERN = /^#\/unirse-qr\/([^/]+)\/?$/;
 
-/** Lee la vista inicial desde la URL: `#/grupos/:id` abre el detalle de ese grupo */
+/** Lee la vista inicial desde la URL: `#/grupos/:id` o `#/unirse-qr/:token` */
 const viewFromHash = (): DashboardView => {
+  const qrMatch = QR_JOIN_HASH_PATTERN.exec(window.location.hash);
+  if (qrMatch) {
+    return { screen: 'qr-join', qrToken: decodeURIComponent(qrMatch[1]) };
+  }
   const match = GROUP_HASH_PATTERN.exec(window.location.hash);
   return match ? { screen: 'detail', groupId: Number(match[1]) } : { screen: 'list' };
 };
@@ -67,10 +74,13 @@ export const UserDashboard: React.FC = () => {
     const handleHashChange = () => {
       const next = viewFromHash();
       setView((prev) => {
+        if (next.screen === 'qr-join') {
+          return prev.screen === 'qr-join' && prev.qrToken === next.qrToken ? prev : next;
+        }
         if (next.screen === 'detail') {
           return prev.screen === 'detail' && prev.groupId === next.groupId ? prev : next;
         }
-        return prev.screen === 'detail' ? next : prev;
+        return prev.screen === 'detail' || prev.screen === 'qr-join' ? next : prev;
       });
     };
     window.addEventListener('hashchange', handleHashChange);
@@ -88,6 +98,26 @@ export const UserDashboard: React.FC = () => {
   }, []);
 
   if (!user) return null;
+
+  if (view.screen === 'qr-join') {
+    return (
+      <QrJoinScreen
+        qrToken={view.qrToken}
+        onJoined={(groupId) => {
+          fetchGroups();
+          setView({ screen: 'detail', groupId });
+        }}
+        onCancel={() => {
+          window.history.replaceState(
+            null,
+            '',
+            window.location.pathname + window.location.search
+          );
+          setView({ screen: 'list' });
+        }}
+      />
+    );
+  }
 
   if (view.screen === 'detail') {
     return (

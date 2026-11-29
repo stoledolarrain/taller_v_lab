@@ -494,6 +494,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
         <section className="group-detail__invite" aria-label="Código de invitación">
           <InviteCodeDisplay
             code={group.invite_code}
+            qrToken={group.qr_token}
             isAdmin={isAdmin}
             onRegenerate={regenerateCode}
           />

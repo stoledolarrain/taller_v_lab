@@ -1,25 +1,31 @@
 import React, { useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import { ErrorMessage } from '../ui/ErrorMessage';
 
 interface InviteCodeDisplayProps {
   code: string;
+  qrToken?: string;
   isAdmin: boolean;
   onRegenerate: () => Promise<void>;
 }
 
 /**
- * InviteCodeDisplay — muestra el código de invitación con botón de copiar.
+ * InviteCodeDisplay — muestra el código de invitación con botón de copiar y QR de ingreso directo.
  * El admin puede regenerar el código. El texto se selecciona fácilmente.
- * data-testid en botones para E2E 01.
+ * data-testid en botones para E2E 01 y E2E 09.
  */
 export const InviteCodeDisplay: React.FC<InviteCodeDisplayProps> = ({
   code,
+  qrToken,
   isAdmin,
   onRegenerate,
 }) => {
   const [copied, setCopied] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const qrJoinUrl = qrToken
+    ? `${window.location.origin}/#/unirse-qr/${encodeURIComponent(qrToken)}`
+    : null;
 
   const handleCopy = async () => {
     try {
@@ -90,6 +96,20 @@ export const InviteCodeDisplay: React.FC<InviteCodeDisplayProps> = ({
         >
           {isRegenerating ? 'Regenerando...' : 'Regenerar código'}
         </button>
+      )}
+
+      {qrJoinUrl && (
+        <div className="invite-qr-box" data-testid="invite-qr-container">
+          <p className="invite-code__hint">
+            Escanea este QR desde otro dispositivo en la misma red para unirte directo:
+          </p>
+          <div className="invite-qr-svg" data-testid="invite-qr-svg">
+            <QRCodeSVG value={qrJoinUrl} size={156} />
+          </div>
+          <code className="form-hint" data-testid="invite-qr-url">
+            {qrJoinUrl}
+          </code>
+        </div>
       )}
     </div>
   );

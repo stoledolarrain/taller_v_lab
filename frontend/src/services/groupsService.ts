@@ -89,6 +89,14 @@ export const groupsService = {
     });
   },
 
+  /** POST /groups/join-qr/ — Join a group directly by scanning its QR token (bypasses reputation) */
+  async joinGroupByQr(qrToken: string): Promise<{ message: string; group: GroupDetail }> {
+    return apiRequest<{ message: string; group: GroupDetail }>('/groups/join-qr/', {
+      method: 'POST',
+      body: JSON.stringify({ qr_token: qrToken }),
+    });
+  },
+
   /** POST /groups/:id/join-public/ — Join or request to join a public group */
   async joinPublicGroup(id: number, message?: string): Promise<JoinGroupResponse> {
     return apiRequest<JoinGroupResponse>(`/groups/${id}/join-public/`, {

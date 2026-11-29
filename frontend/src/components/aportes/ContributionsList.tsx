@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import type { Contribution } from '../../types/contributions';
+import React, { useEffect, useState } from 'react';
+import type { Contribution, PaymentMethod } from '../../types/contributions';
 import { ContributionRow } from './ContributionRow';
 import { ReportPaymentModal } from './ReportPaymentModal';
 import { CurrencyDisplay } from '../ui/CurrencyDisplay';
@@ -14,7 +14,11 @@ interface ContributionsListProps {
   currentUserId: number;
   isAdmin: boolean;
   actionContributionId: number | null;
-  onReportPayment: (contributionId: number, notes?: string) => Promise<void>;
+  onReportPayment: (
+    contributionId: number,
+    notes?: string,
+    paymentMethod?: PaymentMethod
+  ) => Promise<void>;
   onValidatePayment: (contributionId: number) => Promise<void>;
 }
 
@@ -45,11 +49,20 @@ export const ContributionsList: React.FC<ContributionsListProps> = ({
     setSelectedContribution(contribution);
   };
 
-  const handleConfirmReport = async (notes: string) => {
+  useEffect(() => {
+    if (!selectedContribution) return;
+    const updated = contributions.find((c) => c.id === selectedContribution.id);
+    if (updated?.status === 'PAGADA') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelectedContribution(null);
+    }
+  }, [contributions, selectedContribution]);
+
+  const handleConfirmReport = async (notes: string, paymentMethod: PaymentMethod) => {
     if (!selectedContribution) return;
     setIsReporting(true);
     try {
-      await onReportPayment(selectedContribution.id, notes);
+      await onReportPayment(selectedContribution.id, notes, paymentMethod);
       setSelectedContribution(null);
     } finally {
       setIsReporting(false);

@@ -14,7 +14,7 @@ interface UseGroupDetailReturn {
   isEditable: boolean;
   canStart: boolean;
   // Actions
-  fetchGroup: () => Promise<void>;
+  fetchGroup: (silent?: boolean) => Promise<void>;
   fetchJoinRequests: () => Promise<void>;
   approveJoinRequest: (requestId: number) => Promise<void>;
   rejectJoinRequest: (requestId: number) => Promise<void>;
@@ -46,32 +46,35 @@ export function useGroupDetail(groupId: number): UseGroupDetailReturn {
     }
   }, [groupId]);
 
-  const fetchGroup = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await groupsService.getGroup(groupId);
-      setGroup(data);
-      if (data.is_admin && data.status === 'BORRADOR') {
-        const reqs = await groupsService.listJoinRequests(groupId);
-        setJoinRequests(reqs);
+  const fetchGroup = useCallback(
+    async (silent = false) => {
+      if (!silent) setIsLoading(true);
+      setError(null);
+      try {
+        const data = await groupsService.getGroup(groupId);
+        setGroup(data);
+        if (data.is_admin && data.status === 'BORRADOR') {
+          const reqs = await groupsService.listJoinRequests(groupId);
+          setJoinRequests(reqs);
+        }
+      } catch (err) {
+        if (err instanceof ApiError) {
+          setError(
+            err.status === 403
+              ? 'No tienes permiso para ver este grupo.'
+              : err.status === 404
+                ? 'El grupo no existe o fue eliminado.'
+                : err.message
+          );
+        } else {
+          setError('Error al cargar el grupo. Intenta nuevamente.');
+        }
+      } finally {
+        if (!silent) setIsLoading(false);
       }
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setError(
-          err.status === 403
-            ? 'No tienes permiso para ver este grupo.'
-            : err.status === 404
-              ? 'El grupo no existe o fue eliminado.'
-              : err.message
-        );
-      } else {
-        setError('Error al cargar el grupo. Intenta nuevamente.');
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  }, [groupId]);
+    },
+    [groupId]
+  );
 
   const approveJoinRequest = useCallback(
     async (requestId: number) => {

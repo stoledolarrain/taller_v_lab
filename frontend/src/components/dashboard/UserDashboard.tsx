@@ -56,18 +56,23 @@ export const UserDashboard: React.FC = () => {
 
   // Sincronizar la vista -> URL
   const detailGroupId = view.screen === 'detail' ? view.groupId : null;
+  const isQrJoinView = view.screen === 'qr-join';
   useEffect(() => {
+    if (isQrJoinView) return;
     if (detailGroupId !== null) {
       const hash = `#/grupos/${detailGroupId}`;
       if (window.location.hash !== hash) window.location.hash = hash;
-    } else if (GROUP_HASH_PATTERN.test(window.location.hash)) {
+    } else if (
+      GROUP_HASH_PATTERN.test(window.location.hash) ||
+      QR_JOIN_HASH_PATTERN.test(window.location.hash)
+    ) {
       window.history.replaceState(
         null,
         '',
         window.location.pathname + window.location.search
       );
     }
-  }, [detailGroupId]);
+  }, [detailGroupId, isQrJoinView]);
 
   // Sincronizar URL -> vista (botones atrás/adelante o enlace pegado)
   useEffect(() => {
@@ -104,8 +109,9 @@ export const UserDashboard: React.FC = () => {
       <QrJoinScreen
         qrToken={view.qrToken}
         onJoined={(groupId) => {
-          fetchGroups();
+          window.location.hash = `#/grupos/${groupId}`;
           setView({ screen: 'detail', groupId });
+          fetchGroups();
         }}
         onCancel={() => {
           window.history.replaceState(

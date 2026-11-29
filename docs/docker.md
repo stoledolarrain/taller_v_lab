@@ -6,19 +6,22 @@ Guía completa para construir, levantar y administrar el ecosistema completo de 
 
 ## 🏗️ 1. Arquitectura de Contenedores
 
-El despliegue orquesta tres servicios interconectados a través de una red interna aislada (`pasanaku_net`):
+El despliegue orquesta cuatro servicios interconectados a través de una red interna aislada (`pasanaku_net`):
 
 ```mermaid
 flowchart TD
-    Client["Navegador Web / Cliente API"] -->|":3000"| Frontend["Frontend (Nginx + React SPA)"]
-    Frontend -->|"/api/ y /admin/ (Proxy Interno)"| Backend["Backend (Django + Gunicorn :8000)"]
+    Client["Navegador Web / Celular en Red LAN"] -->|":3000 (HTTP + WS)"| Frontend["Frontend (Nginx + React SPA)"]
+    Frontend -->|"/api/ y /admin/ (Proxy HTTP)"| Backend["Backend (Django + Uvicorn ASGI :8000)"]
+    Frontend -->|"/ws/ (Proxy WebSocket Upgrade)"| Backend
     Client -->|":8000 (Opcional Directo)"| Backend
     Backend -->|":5432"| DB[("Base de Datos (PostgreSQL 16 Alpine)")]
+    Backend -->|":6379"| Redis[("Broker Pub/Sub (Redis 7 Alpine)")]
 
     subgraph Docker Network [Red Interna: pasanaku_net]
         Frontend
         Backend
         DB
+        Redis
     end
 
     DB -.-> Volume[("Volumen Persistente: postgres_data")]
@@ -26,9 +29,10 @@ flowchart TD
 
 | Servicio | Imagen / Build | Puerto Externo | Función |
 |---|---|:---:|---|
-| **`frontend`** | Multi-stage (`node:20` $\rightarrow$ `nginx:alpine`) | `3000` | Sirve la SPA y actúa como reverse proxy hacia `/api/` y `/admin/` |
-| **`backend`** | `python:3.12-slim` + Gunicorn | `8000` | API REST Django, migraciones automáticas y recolección de estáticos |
+| **`frontend`** | Multi-stage (`node:20` $\rightarrow$ `nginx:alpine`) | `3000` | Sirve la SPA y actúa como reverse proxy hacia `/api/`, `/ws/` y `/admin/` |
+| **`backend`** | `python:3.12-slim` + Uvicorn ASGI | `8000` | API REST Django + WebSockets (Django Channels), migraciones y estáticos |
 | **`db`** | `postgres:16-alpine` | `5432` | Base de datos relacional con comprobación de salud (`healthcheck`) |
+| **`redis`** | `redis:7-alpine` | Interno `6379` | Broker de mensajería en tiempo real para `channels-redis` |
 
 ---
 

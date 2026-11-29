@@ -8,16 +8,22 @@ Este documento explica cómo funciona el sistema de medición y reporte de cober
 
 La **cobertura de código (Code Coverage)** mide el porcentaje de líneas y ramas de código fuente de nuestra aplicación que son ejecutadas activamente por las pruebas automatizadas.
 - **Meta del Proyecto:** Mantener al menos un **90%** de cobertura en los módulos del backend.
-- **Resultado Actual:** **93.72% (~94%)** de cobertura total.
+- **Resultado Actual:** **95.00% (~95%)** de cobertura total (66 pruebas unitarias, E2E y WebSockets).
 
 ---
 
-## 2. Estrategia de Testing Evaluada (Unitarios + E2E)
+## 2. Estrategia de Testing Evaluada (Unitarios + E2E + WebSockets)
 
-Para la certificación de cobertura, la suite ejecuta exclusivamente:
-1. **Pruebas Unitarias de Dominio:** 
+Para la certificación de cobertura, la suite ejecuta:
+1. **Pruebas Unitarias de Dominio y Features v2:** 
    - `apps/groups/tests/test_unit_business_rules.py` (Las 10 reglas críticas del PDF).
    - `apps/groups/tests/test_unit_services_selectors.py` (Casos límite, selectores y permisos).
+   - `apps/groups/tests/test_unit_groups_pagination.py` (Paginación DRF y aislamiento).
+   - `apps/groups/tests/test_unit_public_reputation_requests.py` (Reputación, grupos públicos y solicitudes 202 Accepted).
+   - `apps/groups/tests/test_unit_group_qr_join.py` (Ingreso directo por QR omitiendo reputación).
+   - `apps/groups/tests/test_unit_contribution_qr_payment.py` (Pago Efectivo/QR y confirmación en vivo sin JWT).
+   - `apps/groups/tests/test_unit_websockets.py` (Salas WebSocket de grupo y notificaciones personales).
+   - `apps/groups/tests/test_unit_logging.py` (Auditoría y manejo centralizado de excepciones).
    - `apps/authentication/tests/test_models.py` y `test_services.py` (Modelos y lógica de usuarios).
 2. **Pruebas End-to-End (E2E) de la API:**
    - `apps/groups/tests/test_e2e_flows.py` (Los 7 flujos completos de ciclo de vida con múltiples actores).
@@ -102,16 +108,20 @@ Cada vez que alguien hace `push` o abre un `Pull Request` hacia las ramas `main`
 
 | Módulo / Archivo | Sentencias | Líneas No Cubiertas | % Cobertura |
 |---|:---:|:---:|:---:|
-| `apps/authentication/models.py` | 12 | 0 | **100%** |
+| `apps/authentication/models.py` | 18 | 0 | **100%** |
 | `apps/authentication/serializers.py` | 39 | 1 | **97%** |
-| `apps/authentication/services.py` | 40 | 2 | **95%** |
+| `apps/authentication/services.py` | 45 | 2 | **96%** |
 | `apps/authentication/urls.py` | 5 | 0 | **100%** |
 | `apps/authentication/views.py` | 30 | 0 | **100%** |
-| `apps/groups/models.py` | 156 | 2 | **99%** |
+| `apps/authentication/ws_middleware.py` | 33 | 1 | **97%** |
+| `apps/groups/consumers.py` | 59 | 0 | **100%** |
+| `apps/groups/models.py` | 187 | 2 | **99%** |
 | `apps/groups/permissions.py` | 13 | 0 | **100%** |
-| `apps/groups/selectors.py` | 81 | 0 | **100%** |
-| `apps/groups/serializers.py` | 130 | 7 | **95%** |
-| `apps/groups/services.py` | 258 | 8 | **97%** |
+| `apps/groups/realtime.py` | 22 | 0 | **100%** |
+| `apps/groups/routing.py` | 3 | 0 | **100%** |
+| `apps/groups/selectors.py` | 96 | 1 | **99%** |
+| `apps/groups/serializers.py` | 148 | 3 | **98%** |
+| `apps/groups/services.py` | 393 | 20 | **95%** |
 | `apps/groups/urls.py` | 4 | 0 | **100%** |
-| `apps/groups/views.py` | 187 | 40 | **79%** |
-| **TOTAL** | **955** | **60** | **93.72% (~94%)** |
+| `apps/groups/views.py` | 265 | 38 | **86%** |
+| **TOTAL** | **1360** | **68** | **95.00%** |

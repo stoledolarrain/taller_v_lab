@@ -3,7 +3,8 @@
 Este directorio almacena la documentación técnica, diagramas de arquitectura y especificaciones del sistema.
 
 ## Contenido
-- [arquitectura.md](./arquitectura.md): Modelo de dominio, transaccionalidad y contratos de la API.
+- [arquitectura_capas_pasanaku.jpg](./arquitectura_capas_pasanaku.jpg): Diagrama visual de arquitectura por capas en alta resolución para defensa del proyecto.
+- [arquitectura.md](./arquitectura.md): Modelo de dominio, arquitectura en 5 capas, transaccionalidad y contratos de la API.
 - [backend.md](./backend.md): Guía del backend (Django REST Framework), instalación, resolución de problemas y pruebas.
 - [cobertura_tests.md](./cobertura_tests.md): Guía de medición de cobertura con pytest-cov, reporte HTML interactivo y bot de GitHub Actions.
 - [websockets.md](./websockets.md): Contrato de WebSockets en tiempo real (Django Channels + Redis + ejemplo de hook React para el equipo frontend).

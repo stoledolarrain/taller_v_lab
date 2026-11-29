@@ -23,10 +23,12 @@ Plataforma web para organizar, controlar y dar trazabilidad al ahorro grupal rot
 
 ## 🛠 Stack Tecnológico
 
-- **Frontend:** React 19 + Vite + TypeScript (Arquitectura MVVM con Custom Hooks)
-- **Backend:** Django 5.x + Django REST Framework + SimpleJWT (Capa de Servicios y Selectores)
-- **Base de Datos:** PostgreSQL (con fallback automático a SQLite para desarrollo local)
-- **Testing:** Pytest / DRF APITestCase + Vitest / Playwright (Unitario, Integración y E2E)
+- **Frontend:** React 19 + Vite 6 + TypeScript + `qrcode.react` (Arquitectura MVVM con Custom Hooks y WebSockets en vivo)
+- **Backend:** Django 5.2 + Django REST Framework + SimpleJWT + Django Channels + Uvicorn ASGI (Patrón Service Layer)
+- **Base de Datos y Mensajería:** PostgreSQL 16 + Redis 7 (con fallback automático a SQLite e `InMemoryChannelLayer` en desarrollo local)
+- **Testing & CI/CD:** Pytest (`95.00%` cobertura en 66 tests) + Playwright E2E (13 flujos completos en Chromium) + GitHub Actions
+
+![Arquitectura por Capas de Pasanaku Digital](docs/arquitectura_capas_pasanaku.jpg)
 
 ---
 

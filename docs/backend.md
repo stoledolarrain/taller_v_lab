@@ -121,13 +121,19 @@ El backend estará disponible en: **`http://127.0.0.1:8000/`**
 - `POST /api/v1/auth/token/refresh/` — Renovación del token de acceso expirado.
 - `GET /api/v1/auth/me/` — Datos del usuario autenticado.
 
-### 6.2. Grupos y Membresías (`/api/v1/groups/`)
-- `GET /api/v1/groups/` — Listar grupos donde participa el usuario autenticado.
-- `POST /api/v1/groups/` — Crear grupo de pasanaku en estado `BORRADOR`.
-- `GET /api/v1/groups/<id>/` — Detalle del grupo (con lista de integrantes, cupos y turnos).
+### 6.2. Grupos, Pasanakus Públicos, Solicitudes y QR (`/api/v1/groups/`)
+- `GET /api/v1/groups/?page=1&page_size=6` — Listar grupos propios paginados.
+- `GET /api/v1/groups/public/?page=1&page_size=6&min_reputation=ALTA` — Explorar pasanakus públicos paginados con filtro de reputación.
+- `POST /api/v1/groups/` — Crear grupo de pasanaku en estado `BORRADOR` (soporta `is_public` y `min_reputation`).
+- `GET /api/v1/groups/<id>/` — Detalle del grupo (incluye `invite_code`, `qr_token`, integrantes y turnos).
 - `PATCH /api/v1/groups/<id>/` — Editar configuración (solo en `BORRADOR` por el admin).
 - `GET /api/v1/groups/preview/?code=XXXX` — Previsualizar grupo antes de unirse.
-- `POST /api/v1/groups/join/` — Unirse al grupo mediante código de invitación.
+- `POST /api/v1/groups/join/` — Unirse por código (`200 OK` directo o `202 Accepted` si requiere aprobación por reputación).
+- `POST /api/v1/groups/<id>/join-public/` — Unirse o solicitar ingreso a un grupo público.
+- `POST /api/v1/groups/join-qr/` — Unirse directamente escaneando el `qr_token` (omite filtro de reputación).
+- `GET /api/v1/groups/<id>/join-requests/` — Listar solicitudes de ingreso pendientes (admin).
+- `POST /api/v1/groups/join-requests/<req_id>/approve/` — Aprobar solicitud de ingreso (admin).
+- `POST /api/v1/groups/join-requests/<req_id>/reject/` — Rechazar solicitud de ingreso (admin).
 - `POST /api/v1/groups/<id>/regenerate-code/` — Regenerar código de invitación (admin).
 - `POST /api/v1/groups/<id>/leave/` — Abandonar grupo (solo en `BORRADOR`).
 - `POST /api/v1/groups/<id>/remove-member/` — Expulsar integrante en borrador (admin).
@@ -138,12 +144,15 @@ El backend estará disponible en: **`http://127.0.0.1:8000/`**
 - `POST /api/v1/groups/<id>/turns/raffle/` — Sorteo automático aleatorio de turnos.
 - `POST /api/v1/groups/<id>/start/` — Iniciar pasanaku (valida cupos llenos y turnos, genera Ronda 1).
 
-### 6.4. Rondas y Cuotas (`/api/v1/rounds/` y `/contributions/`)
+### 6.4. Rondas, Cuotas y Pago QR en Vivo (`/api/v1/rounds/`, `/contributions/` y `/payments/qr/`)
 - `GET /api/v1/groups/<id>/rounds/` — Historial de rondas del grupo.
 - `GET /api/v1/groups/<id>/rounds/current/` — Ronda activa actual con sus cuotas.
 - `GET /api/v1/rounds/<id>/` — Detalle de una ronda y sus aportes.
 - `GET /api/v1/rounds/<id>/contributions/` — Listar cuotas de una ronda.
-- `POST /api/v1/contributions/<id>/pay/` — Reportar pago de cuota por el participante.
+- `POST /api/v1/contributions/<id>/pay/` — Reportar pago de cuota (`payment_method: "EFECTIVO" | "QR"`).
+- `POST /api/v1/contributions/<id>/qr/generate/` — Generar `qr_reference` para pago en vivo desde celular.
+- `GET /api/v1/payments/qr/<qr_reference>/` — Consultar detalle público de cobro QR desde celular (`AllowAny`, sin JWT).
+- `POST /api/v1/payments/qr/<qr_reference>/confirm/` — Confirmar pago QR desde celular (`AllowAny`, marca `PAGADA` y emite evento WebSocket `contribution_validated`).
 - `POST /api/v1/contributions/<id>/validate/` — Validar cuota como `PAGADA` por el admin.
 - `POST /api/v1/rounds/<id>/close/` — Cerrar ronda con **bloqueo por deuda**, confirmar entrega a beneficiario y avanzar turno de forma atómica.
 - `GET /api/v1/users/me/contributions/` — Mis cuotas pendientes y pagadas a través de mis grupos.

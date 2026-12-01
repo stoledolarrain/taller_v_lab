@@ -21,6 +21,13 @@ interface GroupCardProps {
 export const GroupCard: React.FC<GroupCardProps> = ({ group, onSelect }) => {
   const totalEsperado = calcularTotalEsperado(group.quota_amount, group.total_members);
   const rolLabel = group.my_role === 'ADMIN' ? 'Administrador' : 'Participante';
+  const slotsPercent =
+    group.total_members > 0
+      ? Math.min(
+          100,
+          Math.round((group.current_members_count / group.total_members) * 100)
+        )
+      : 0;
 
   return (
     <article
@@ -45,16 +52,37 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group, onSelect }) => {
         <p className="group-card__description">{group.description}</p>
       )}
 
+      <div className="group-card__pot">
+        <span className="group-card__pot-label">Pozo por ronda</span>
+        <strong
+          className="group-card__pot-value"
+          data-testid={`group-card-total-${group.id}`}
+        >
+          {formatearMontoBolivianos(totalEsperado)}
+        </strong>
+      </div>
+
+      <div
+        className="group-card__slots"
+        role="progressbar"
+        aria-valuenow={group.current_members_count}
+        aria-valuemin={0}
+        aria-valuemax={group.total_members}
+        aria-label={`Cupos ocupados: ${group.current_members_count} de ${group.total_members}`}
+      >
+        <i style={{ width: `${slotsPercent}%` }} />
+      </div>
+
       <dl className="group-card__details">
         <div className="group-card__detail-row">
-          <dt>Cuota:</dt>
+          <dt>Cuota</dt>
           <dd>
             <CurrencyDisplay amount={group.quota_amount} />{' '}
             {formatearPeriodicidad(group.periodicity).toLowerCase()}
           </dd>
         </div>
         <div className="group-card__detail-row">
-          <dt>Participantes:</dt>
+          <dt>Participantes</dt>
           <dd>
             <span data-testid={`group-card-members-${group.id}`}>
               {group.current_members_count}/{group.total_members}
@@ -62,15 +90,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group, onSelect }) => {
           </dd>
         </div>
         <div className="group-card__detail-row">
-          <dt>Total por ronda:</dt>
-          <dd>
-            <strong data-testid={`group-card-total-${group.id}`}>
-              {formatearMontoBolivianos(totalEsperado)}
-            </strong>
-          </dd>
-        </div>
-        <div className="group-card__detail-row">
-          <dt>Inicio:</dt>
+          <dt>Inicio</dt>
           <dd>{group.start_date}</dd>
         </div>
       </dl>
@@ -83,7 +103,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group, onSelect }) => {
           aria-label={`Ver detalle del grupo ${group.name}`}
           data-testid={`group-card-select-btn-${group.id}`}
         >
-          Ver grupo →
+          Ver grupo
         </button>
       </div>
     </article>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { useJoinGroup } from '../../hooks/useJoinGroup';
 import { ErrorMessage } from '../ui/ErrorMessage';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
@@ -199,7 +200,7 @@ export const JoinGroupForm: React.FC<JoinGroupFormProps> = ({ onSuccess, onCance
               onClick={handleReset}
               data-testid="join-back-btn"
             >
-              ← Buscar otro
+              <ArrowLeft size={16} aria-hidden="true" /> Buscar otro
             </button>
             <button
               type="button"

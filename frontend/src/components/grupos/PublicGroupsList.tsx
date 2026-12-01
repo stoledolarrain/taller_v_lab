@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { usePublicGroups } from '../../hooks/usePublicGroups';
 import {
   calcularTotalEsperado,
@@ -58,7 +59,7 @@ export const PublicGroupsList: React.FC<PublicGroupsListProps> = ({
             onClick={onBack}
             data-testid="public-groups-back-btn"
           >
-            ← Volver a Mis Pasanakus
+            <ArrowLeft size={16} aria-hidden="true" /> Volver a Mis Pasanakus
           </button>
           <h2 className="group-list__title">Pasanakus Públicos</h2>
         </div>

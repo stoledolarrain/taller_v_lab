@@ -7,7 +7,7 @@ Este subdirectorio contiene la aplicación cliente SPA de **Pasanaku Digital**.
 - **Librería UI:** React 19
 - **Lenguaje:** TypeScript 5.7+
 - **Bundler:** Vite 6
-- **Estilos:** CSS modular / App.css con paleta basada en tonos pizarra y esmeralda
+- **Estilos:** CSS por módulo con el sistema de diseño "Laguna": tokens en `src/index.css` (marca `#00ccdd`, texto sobre marca `--brand-ink`, enlaces `--brand-strong`), iconos `lucide-react`, fuente Plus Jakarta Sans
 
 ---
 

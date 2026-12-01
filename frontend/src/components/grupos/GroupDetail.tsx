@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { useGroupDetail } from '../../hooks/useGroupDetail';
 import { useAuth } from '../../hooks/useAuth';
 import { useTurns } from '../../hooks/useTurns';
@@ -193,7 +194,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
           onClick={onBack}
           data-testid="group-detail-back-on-error"
         >
-          ← Volver a mis grupos
+          <ArrowLeft size={16} aria-hidden="true" /> Volver a mis grupos
         </button>
       </div>
     );
@@ -268,16 +269,58 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
           aria-label="Volver al listado de grupos"
           data-testid="group-detail-back-btn"
         >
-          ← Mis grupos
+          <ArrowLeft size={16} aria-hidden="true" /> Mis grupos
         </button>
-        <div className="group-detail__title-row">
-          <h2 className="group-detail__name">{group.name}</h2>
-          <StatusBadge status={group.status} />
-        </div>
-        {group.description && (
-          <p className="group-detail__description">{group.description}</p>
-        )}
       </div>
+
+      {/* Hero tipo billetera: pozo por ronda + configuración del grupo */}
+      <section className="group-detail__hero" aria-label="Resumen del pasanaku">
+        <div className="wallet-card group-detail__wallet">
+          <div className="group-detail__title-row">
+            <h2 className="group-detail__name">{group.name}</h2>
+            <StatusBadge status={group.status} />
+          </div>
+          {group.description && (
+            <p className="group-detail__description">{group.description}</p>
+          )}
+          <div className="wallet-card__foot">
+            <span className="wallet-card__stat">
+              Total por ronda (pozo)
+              <strong data-testid="group-detail-total">
+                {formatearMontoBolivianos(totalEsperado)}
+              </strong>
+            </span>
+          </div>
+        </div>
+
+        <dl className="group-detail__summary group-detail__summary-grid">
+          <div className="group-detail__summary-item">
+            <dt>Cuota acordada</dt>
+            <dd>
+              <CurrencyDisplay amount={group.quota_amount} />
+              {' · '}
+              {formatearPeriodicidad(group.periodicity)}
+            </dd>
+          </div>
+          <div className="group-detail__summary-item">
+            <dt>Participantes</dt>
+            <dd data-testid="group-detail-members">
+              {group.current_members_count}/{group.total_members}
+            </dd>
+          </div>
+          <div className="group-detail__summary-item">
+            <dt>Fecha de inicio</dt>
+            <dd>{group.start_date}</dd>
+          </div>
+          <div className="group-detail__summary-item">
+            <dt>Visibilidad · reputación mín.</dt>
+            <dd data-testid="group-detail-visibility">
+              {group.is_public ? 'Público' : 'Privado'} ·{' '}
+              {formatearReputacion(group.min_reputation)}
+            </dd>
+          </div>
+        </dl>
+      </section>
 
       {/* Alertas de errores */}
       {(actionError || error || turnsError || roundError || reminderError) && (
@@ -317,45 +360,6 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId, onBack, onLef
           </button>
         </div>
       )}
-
-      {/* Resumen financiero global */}
-      <section className="group-detail__summary" aria-label="Resumen del pasanaku">
-        <dl className="group-detail__summary-grid">
-          <div className="group-detail__summary-item">
-            <dt>Cuota Acordada</dt>
-            <dd>
-              <CurrencyDisplay amount={group.quota_amount} />
-              {' · '}
-              {formatearPeriodicidad(group.periodicity)}
-            </dd>
-          </div>
-          <div className="group-detail__summary-item">
-            <dt>Participantes</dt>
-            <dd data-testid="group-detail-members">
-              {group.current_members_count}/{group.total_members}
-            </dd>
-          </div>
-          <div className="group-detail__summary-item">
-            <dt>Total por Ronda (Pozo)</dt>
-            <dd>
-              <strong data-testid="group-detail-total">
-                {formatearMontoBolivianos(totalEsperado)}
-              </strong>
-            </dd>
-          </div>
-          <div className="group-detail__summary-item">
-            <dt>Fecha de Inicio</dt>
-            <dd>{group.start_date}</dd>
-          </div>
-          <div className="group-detail__summary-item">
-            <dt>Visibilidad / Reputación Mín.</dt>
-            <dd data-testid="group-detail-visibility">
-              {group.is_public ? 'Público' : 'Privado'} ·{' '}
-              {formatearReputacion(group.min_reputation)}
-            </dd>
-          </div>
-        </dl>
-      </section>
 
       {/* ─────────────────────────────────────────────────────────────────────────────
           MÓDULO 5: Balance Financiero Consolidado y Deudores (PDF Sec. 8)

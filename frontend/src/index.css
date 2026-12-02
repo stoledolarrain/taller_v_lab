@@ -1,24 +1,81 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Pasanaku Digital — Sistema de diseño "Laguna"
+   Tokens globales. Todos los CSS de componentes usan estas variables.
+   Nota de contraste: #00ccdd (marca) solo lleva texto oscuro (--brand-ink).
+   Para texto/enlaces de marca sobre blanco se usa --brand-strong.
+   ───────────────────────────────────────────────────────────────────────────── */
 :root {
+  /* Marca */
+  --brand: #00ccdd;
+  --brand-hover: #00b8c8;
+  --brand-ink: #062a30;
+  --brand-strong: #007f8a;
+  --brand-soft: #e6f9fb;
+  --brand-line: #b3eef4;
+  --focus-ring: rgba(0, 204, 221, 0.28);
+
+  /* Neutros */
+  --ink: #0d2a30;
+  --ink-2: #2f4a50;
+  --muted: #5b7479;
+  --subtle: #8aa2a6;
+  --line: #e1eef0;
+  --line-strong: #c6dadd;
+  --bg: #f4fafb;
+  --surface: #ffffff;
+  --surface-2: #f6fbfc;
+  --surface-3: #eef7f8;
+
+  /* Estados */
+  --ok: #12a150;
+  --ok-ink: #0e7a3c;
+  --ok-bg: #e3f6ea;
+  --ok-line: #a9e2c0;
+  --warn-ink: #b03a1a;
+  --warn-bg: #fff1ec;
+  --warn-line: #ffc4ae;
+  --bad: #d64545;
+  --bad-ink: #b4232b;
+  --bad-bg: #fde8e8;
+  --bad-line: #f6b8b8;
+  --amber-ink: #8a5a00;
+  --amber-bg: #fff6dc;
+  --amber-line: #f4d27a;
+  --violet-ink: #4f2d9c;
+  --violet-bg: #efeafd;
+  --violet-line: #cbbcf5;
+
+  /* Forma */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(13, 42, 48, 0.05);
+  --shadow: 0 1px 2px rgba(13, 42, 48, 0.04), 0 8px 24px -12px rgba(13, 42, 48, 0.12);
+  --shadow-lg: 0 24px 48px -20px rgba(13, 42, 48, 0.28);
+
   font-family:
-    Inter,
+    'Plus Jakarta Sans',
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
     Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
     sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light;
-  color: #213547;
-  background-color: #f8fafc;
+  color: var(--ink);
+  background-color: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
@@ -26,10 +83,18 @@ body {
   display: flex;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--bg);
 }
 
 #root {
   width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
 }
 
 /* Los controles de formulario no heredan la fuente por defecto */
@@ -38,6 +103,11 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* Texto solo para lectores de pantalla */
@@ -51,4 +121,13 @@ textarea {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
 }

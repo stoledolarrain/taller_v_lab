@@ -4,9 +4,9 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 .turns-section {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -31,7 +31,7 @@
 .turns-section__title {
   margin: 0;
   font-size: 1.15rem;
-  color: #0f172a;
+  color: var(--ink);
 }
 
 .turns-badge {
@@ -43,15 +43,15 @@
 }
 
 .turns-badge--complete {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-line);
 }
 
 .turns-badge--pending {
-  background: #fef9c3;
-  color: #854d0e;
-  border: 1px solid #fde047;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-line);
 }
 
 .raffle-action {
@@ -62,44 +62,44 @@
 }
 
 .raffle-btn {
-  background-color: #f0fdf4;
-  color: #166534;
-  border: 1px solid #86efac;
+  background-color: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-line);
   font-weight: 600;
   cursor: pointer;
   padding: 0.45rem 0.9rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   transition: all 0.15s ease;
 }
 
 .raffle-btn:hover:not(:disabled) {
-  background-color: #dcfce7;
+  background-color: var(--ok-bg);
 }
 
 .raffle-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #64748b;
+  background-color: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--muted);
 }
 
 .raffle-hint {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .turns-empty {
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
   padding: 1.5rem;
   text-align: center;
 }
 
 .turns-empty__text {
   margin: 0;
-  color: #64748b;
+  color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -118,22 +118,22 @@
   align-items: center;
   gap: 0.85rem;
   padding: 0.65rem 0.9rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   transition: background-color 0.15s ease;
 }
 
 .turns-item:hover {
-  background-color: #f1f5f9;
+  background-color: var(--surface-3);
 }
 
 .turns-item__number {
   font-weight: 700;
   font-size: 1rem;
-  color: #0d9488;
-  background: #e6fffa;
-  border: 1px solid #99f6e4;
+  color: var(--brand-strong);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
   border-radius: 6px;
   padding: 0.2rem 0.55rem;
   min-width: 2.5rem;
@@ -155,19 +155,19 @@
 .turns-item__name {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #0f172a;
+  color: var(--ink);
 }
 
 .turns-item__username {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .turns-item__badge {
   font-size: 0.75rem;
-  color: #475569;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
   font-weight: 500;
@@ -193,26 +193,26 @@
 
 .turns-item__date {
   font-size: 0.78rem;
-  color: #475569;
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
 .turns-item__badge--recibido {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #86efac;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--ok-line);
 }
 
 .turns-item__badge--en-curso {
-  background: #dbeafe;
-  color: #1e40af;
-  border-color: #93c5fd;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  border-color: var(--brand-line);
   font-weight: 600;
 }
 
 .turns-item--en-curso {
-  border-color: #93c5fd;
-  background: #eff6ff;
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
 }
 
 @media (max-width: 600px) {

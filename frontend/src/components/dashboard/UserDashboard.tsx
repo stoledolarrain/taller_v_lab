@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { CalendarClock, HandCoins, Users } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useGroups } from '../../hooks/useGroups';
 import { GroupList } from '../grupos/GroupList';
@@ -196,11 +197,64 @@ export const UserDashboard: React.FC = () => {
   }
 
   // ─── Vista principal: listado ─────────────────────────────────────────────
+  // Los conteos por estado solo son exactos si todos los grupos caben en una página
+  const isSinglePage = !hasNext && !hasPrevious;
+  const countByStatus = (status: string) =>
+    groups.filter((g) => g.status === status).length;
+
   return (
     <div className="dashboard-container" data-testid="dashboard-list-screen">
-      <header className="dashboard-header">
-        <h2>¡Bienvenido, {user.first_name || user.username}!</h2>
-        <p>Gestiona tus grupos de ahorro rotativo.</p>
+      <header className="wallet-hero">
+        <div className="wallet-card">
+          <span className="wallet-card__label">Tu billetera de pasanakus</span>
+          <h2 className="wallet-card__greeting">
+            ¡Hola, {user.first_name || user.username}!
+          </h2>
+          <span className="wallet-card__label">
+            Gestiona tus grupos de ahorro rotativo.
+          </span>
+          <div className="wallet-card__foot">
+            <span className="wallet-card__stat">
+              Grupos
+              <strong data-testid="wallet-total-groups">{totalCount}</strong>
+            </span>
+            {isSinglePage && (
+              <>
+                <span className="wallet-card__stat">
+                  En curso
+                  <strong>{countByStatus('INICIADO')}</strong>
+                </span>
+                <span className="wallet-card__stat">
+                  En borrador
+                  <strong>{countByStatus('BORRADOR')}</strong>
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+        <aside className="wallet-side" aria-label="Cómo funciona">
+          <h3>Cómo funciona</h3>
+          <ol className="wallet-side__steps">
+            <li>
+              <span className="wallet-side__icon">
+                <Users size={16} aria-hidden="true" />
+              </span>
+              Crea un grupo o únete con un código o QR.
+            </li>
+            <li>
+              <span className="wallet-side__icon">
+                <CalendarClock size={16} aria-hidden="true" />
+              </span>
+              Sortea los turnos e inicia el pasanaku.
+            </li>
+            <li>
+              <span className="wallet-side__icon">
+                <HandCoins size={16} aria-hidden="true" />
+              </span>
+              Aporta cada ronda; el pozo va al beneficiario.
+            </li>
+          </ol>
+        </aside>
       </header>
 
       {isLoading && groups.length === 0 ? (

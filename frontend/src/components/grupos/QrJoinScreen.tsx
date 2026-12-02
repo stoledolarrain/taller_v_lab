@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { groupsService } from '../../services/groupsService';
 import { ApiError } from '../../services/apiClient';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
@@ -79,7 +80,7 @@ export const QrJoinScreen: React.FC<QrJoinScreenProps> = ({
               onClick={onCancel}
               data-testid="qr-join-back-btn"
             >
-              ← Volver a Mis Pasanakus
+              <ArrowLeft size={16} aria-hidden="true" /> Volver a Mis Pasanakus
             </button>
           </>
         )}

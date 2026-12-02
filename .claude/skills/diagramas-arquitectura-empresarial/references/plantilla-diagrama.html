@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Plantilla de Arquitectura Empresarial de Alto Nivel</title>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --border-outer: #94a3b8;
+      --red-accent: #b91c1c;
+      --blue-accent: #1d4ed8;
+      --green-accent: #047857;
+      --amber-accent: #b45309;
+      --purple-accent: #6d28d9;
+      --box-bg-light: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-width: 1920px;
+    }
+    .diagram-container {
+      display: grid;
+      grid-template-columns: 280px 420px 480px 380px;
+      gap: 20px;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .layer-box {
+      border: 2px dashed #64748b;
+      border-radius: 10px;
+      padding: 20px 15px 15px 15px;
+      position: relative;
+      background: #ffffff;
+    }
+    .layer-title {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      padding: 2px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--red-accent);
+      text-transform: uppercase;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .sub-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 15px;
+      background: #f8fafc;
+    }
+    .sub-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+    .node-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .node-item svg {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 3px;
+    }
+    .firewall-node {
+      background: #fee2e2;
+      border: 1px solid #f87171;
+      color: #991b1b;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .service-card {
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      color: #ffffff;
+    }
+    .bg-ebs { background: #1e3a8a; }
+    .bg-mtech { background: #059669; }
+    .bg-plc { background: #475569; }
+    .bg-warning { background: #d97706; }
+    .bg-danger { background: #dc2626; }
+    .business-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .business-table th {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 8px;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .business-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    .business-table tr:nth-child(even) { background: #f8fafc; }
+  </style>
+</head>
+<body>
+
+  <div class="diagram-container">
+    
+    <!-- COLUMNA 1: REDES EXTERNA E INTERNA -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <!-- RED EXTERNA -->
+      <div class="layer-box">
+        <div class="layer-title">Red Externa</div>
+        <div class="sub-box">
+          <div class="sub-box-title">Acceso Remoto</div>
+          <div class="node-grid">
+            <div class="node-item">Personal Interno</div>
+            <div class="node-item">Servicios Externos</div>
+            <div class="node-item">Personal Externo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RED INTERNA -->
+      <div class="layer-box">
+        <div class="layer-title">Red Interna</div>
+        <div class="sub-box">
+          <div class="sub-box-title">Capa de Acceso</div>
+          <div class="node-item">Sucursales y Terminales</div>
+        </div>
+        <div class="sub-box">
+          <div class="sub-box-title">Capa de Distribución</div>
+          <div class="node-grid">
+            <div class="node-item">Servidores Granja</div>
+            <div class="node-item">Defensa de Red</div>
+            <div class="node-item">Plantas / SAP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA 2: CAPA DE ARQUITECTURA E INFRAESTRUCTURA -->
+    <div class="layer-box">
+      <div class="layer-title">Capa de Arquitectura</div>
+      
+      <!-- INTERNET Y TELCOS -->
+      <div class="sub-box">
+        <div class="sub-box-title">Conectividad & ISP</div>
+        <div class="node-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="node-item" style="color: #0284c7;">COTAS</div>
+          <div class="node-item" style="color: #0284c7;">TIGO</div>
+          <div class="node-item" style="color: #0284c7;">AXS</div>
+        </div>
+      </div>
+
+      <!-- PERÍMETRO -->
+      <div class="sub-box">
+        <div class="sub-box-title">Perímetro de Seguridad</div>
+        <div class="firewall-node">🛡️ Firewall Borde (NAT / IP Pública)</div>
+        <div class="firewall-node">🛡️ Firewall Interno (Reglas de Tráfico LAN)</div>
+      </div>
+
+      <!-- PROCESAMIENTO -->
+      <div class="sub-box" style="background: #fffbeb; border-color: #fde68a;">
+        <div class="sub-box-title" style="color: #b45309;">Cómputo & Middleware</div>
+        <div style="background: #fee2e2; border: 1px solid #f87171; padding: 8px; border-radius: 6px; text-align: center; margin-bottom: 8px;">
+          <strong style="color: #991b1b; font-size: 12px;">ORACLE E-BUSINESS SUITE</strong>
+          <div style="font-size: 10px; color: #7f1d1d;">Clúster DB & Servidores de Aplicación</div>
+        </div>
+        <div class="node-grid">
+          <div class="node-item">VMware ESXi</div>
+          <div class="node-item">Digibee iPaaS</div>
+          <div class="node-item">PLCs Industriales</div>
+        </div>
+      </div>
+
+      <!-- ALMACENAMIENTO -->
+      <div class="sub-box">
+        <div class="sub-box-title">Storage SAN/NAS</div>
+        <div class="node-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="node-item">Dell Storage</div>
+          <div class="node-item">Pure Storage</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA 3: CAPA DE SERVICIO E INTEGRACIONES -->
+    <div class="layer-box">
+      <div class="layer-title">Capa de Servicio</div>
+      
+      <div class="sub-box" style="background: #eff6ff;">
+        <div class="sub-box-title">Módulos Oracle EBS</div>
+        <div class="service-grid">
+          <div class="service-card bg-ebs">Compras</div>
+          <div class="service-card bg-ebs">Inventarios</div>
+          <div class="service-card bg-ebs">Finanzas</div>
+        </div>
+      </div>
+
+      <div class="sub-box" style="background: #ecfdf5;">
+        <div class="sub-box-title" style="color: #047857;">MTECH System</div>
+        <div class="service-grid">
+          <div class="service-card bg-mtech">Granjas</div>
+          <div class="service-card bg-mtech">Alimentos</div>
+          <div class="service-card bg-mtech">Incubación</div>
+          <div class="service-card bg-danger">Pesaje</div>
+          <div class="service-card bg-warning">Despacho</div>
+          <div class="service-card bg-mtech">Sanidad</div>
+        </div>
+      </div>
+
+      <div class="sub-box" style="background: #f1f5f9;">
+        <div class="sub-box-title" style="color: #475569;">PLC Granjas & Sensores</div>
+        <div class="service-grid">
+          <div class="service-card bg-plc">PLC Silos</div>
+          <div class="service-card bg-plc">PLC Clima</div>
+          <div class="service-card bg-plc">PLC Balanzas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA 4: CAPA DE NEGOCIO Y PROCESOS -->
+    <div class="layer-box">
+      <div class="layer-title">Capa de Negocio</div>
+      <table class="business-table">
+        <thead>
+          <tr>
+            <th>Proceso</th>
+            <th>Actividad Operativa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Granja Reproductoras</strong></td>
+            <td>04. Recepción de lote</td>
+          </tr>
+          <tr>
+            <td><strong>Fábrica Alimentos</strong></td>
+            <td>03. Extrusado y formulación</td>
+          </tr>
+          <tr>
+            <td><strong>Faena Avícola</strong></td>
+            <td>01. Recepción e inspección</td>
+          </tr>
+          <tr>
+            <td><strong>Frigorífico Cerdos</strong></td>
+            <td>00. Administración y trazabilidad</td>
+          </tr>
+          <tr>
+            <td><strong>Planta Incubación</strong></td>
+            <td>01. Almacenamiento temporal</td>
+          </tr>
+          <tr>
+            <td><strong>Granja Reproductoras</strong></td>
+            <td>13. Despacho a sala fría</td>
+          </tr>
+          <tr>
+            <td><strong>Granja Reproductoras</strong></td>
+            <td>08. Control consumo diario</td>
+          </tr>
+          <tr>
+            <td><strong>Sanidad Animal</strong></td>
+            <td>06. Recría y plan sanitario</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>
